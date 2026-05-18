@@ -1,0 +1,326 @@
+mysql> show tables;
+ERROR 1046 (3D000): No database selected
+mysql> create database hotel_db;
+Query OK, 1 row affected (0.10 sec)
+
+mysql> CREATE TABLE room_types (
+    ->     room_type_id VARCHAR(10) PRIMARY KEY,
+    ->     type_name TEXT NOT NULL,
+    ->     price_per_night DECIMAL(10, 2) NOT NULL
+    -> );
+ERROR 1046 (3D000): No database selected
+mysql> use hotel_db;
+Database changed
+mysql> CREATE TABLE room_types (
+    ->     room_type_id VARCHAR(10) PRIMARY KEY,
+    ->     type_name TEXT NOT NULL,
+    ->     price_per_night DECIMAL(10, 2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.13 sec)
+
+mysql> CREATE TABLE guests (
+    ->     guest_id INT PRIMARY KEY,
+    ->     first_name TEXT NOT NULL,
+    ->     last_name TEXT NOT NULL,
+    ->     email TEXT UNIQUE,
+    ->     phone TEXT,
+    ->     city TEXT
+    -> );
+ERROR 1170 (42000): BLOB/TEXT column 'email' used in key specification without a key length
+mysql> CREATE TABLE guests (
+    ->     guest_id INT PRIMARY KEY,
+    ->     first_name TEXT NOT NULL,
+    ->     last_name TEXT NOT NULL,
+    -> ^C
+mysql> CREATE TABLE guests (
+    ->     guest_id INT PRIMARY KEY,
+    ->     first_name varchar(30) NOT NULL,
+    ->     last_name varchar(30) NOT NULL,
+    -> ^C
+mysql> delete table room_types;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table room_types' at line 1
+mysql> delete room_types;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> showtables;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'showtables' at line 1
+mysql> show tables;
++--------------------+
+| Tables_in_hotel_db |
++--------------------+
+| room_types         |
++--------------------+
+1 row in set (0.06 sec)
+
+mysql> drop room_types;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'room_types' at line 1
+mysql> delete table room_types;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table room_types' at line 1
+mysql> drop database hotel_db;
+Query OK, 1 row affected (0.11 sec)
+
+mysql> create database hotel_db;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> use hotel_db;
+Database changed
+mysql> CREATE TABLE room_types (
+    ->     room_type_id VARCHAR(10) PRIMARY KEY,
+    ->     type_name VARCHAR(50) NOT NULL,
+    ->     price_per_night DECIMAL(10, 2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE guests (
+    ->     guest_id INT PRIMARY KEY,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE,
+    ->     phone VARCHAR(20),
+    ->     city VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE rooms (
+    ->     room_number INT PRIMARY KEY,
+    ->     room_type_id VARCHAR(10),
+    ->     status VARCHAR(20) DEFAULT 'Available',
+    ->     FOREIGN KEY (room_type_id) REFERENCES room_types(room_type_id)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> CREATE TABLE bookings (
+    ->     booking_id INT PRIMARY KEY,
+    ->     guest_id INT,
+    ->     room_number INT,
+    ->     check_in_date DATE NOT NULL,
+    ->     check_out_date DATE NOT NULL,
+    ->     payment_status VARCHAR(20),
+    ->     FOREIGN KEY (guest_id) REFERENCES guests(guest_id),
+    ->     FOREIGN KEY (room_number) REFERENCES rooms(room_number)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO room_types (room_type_id, type_name, price_per_night) VALUES
+    -> ('STD', 'Standard Room', 85.00),
+    -> ('DLX', 'Deluxe Room', 130.00),
+    -> ('STE', 'Executive Suite', 250.00),
+    -> ('FAM', 'Family Suite', 180.00),
+    -> ('PEN', 'Penthouse', 500.00),
+    -> ('ECO', 'Economy Single', 55.00),
+    -> ('BRN', 'Beachfront Cabin', 220.00),
+    -> ('STU', 'Studio Apartment', 110.00),
+    -> ('VIL', 'Luxury Villa', 450.00),
+    -> ('ACC', 'Accessible Room', 95.00);
+Query OK, 10 rows affected (0.09 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO guests (guest_id, first_name, last_name, email, phone, city) VALUES
+    -> (1, 'Liam', 'Neeson', 'liam@email.com', '555-0192', 'New York'),
+    -> (2, 'Emma', 'Watson', 'emma@email.com', '555-0143', 'London'),
+    -> (3, 'Noah', 'Centineo', 'noah@email.com', '555-0177', 'Los Angeles'),
+    -> (4, 'Olivia', 'Rodrigo', 'olivia@email.com', '555-0122', 'Miami'),
+    -> (5, 'William', 'Wright', 'will@email.com', '555-0188', 'Chicago'),
+    -> (6, 'Ava', 'DuVernay', 'ava@email.com', '555-0111', 'Atlanta'),
+    -> (7, 'James', 'McAvoy', 'james@email.com', '555-0155', 'Edinburgh'),
+    -> (8, 'Sophia', 'Loren', 'sophia@email.com', '555-0166', 'Rome'),
+    -> (9, 'Logan', 'Paul', 'logan@email.com', '555-0133', 'Ohio'),
+    -> (10, 'Isabella', 'Swan', 'bella@email.com', '555-0100', 'Forks');
+Query OK, 10 rows affected (0.05 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO rooms (room_number, room_type_id, status) VALUES
+    -> (101, 'STD', 'Occupied'),
+    -> (102, 'STD', 'Available'),
+    -> (201, 'DLX', 'Occupied'),
+    -> (202, 'DLX', 'Maintenance'),
+    -> (301, 'STE', 'Occupied'),
+    -> (302, 'FAM', 'Available'),
+    -> (401, 'PEN', 'Occupied'),
+    -> (501, 'ECO', 'Available'),
+    -> (601, 'BRN', 'Occupied'),
+    -> (701, 'VIL', 'Available');
+Query OK, 10 rows affected (0.04 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO bookings (booking_id, guest_id, room_number, check_in_date, check_out_date, payment_status) VALUES
+    -> (1001, 1, 101, '2026-05-01', '2026-05-05', 'Paid'),
+    -> (1002, 2, 201, '2026-05-02', '2026-05-08', 'Paid'),
+    -> (1003, 3, 301, '2026-05-10', '2026-05-12', 'Pending'),
+    -> (1004, 4, 401, '2026-05-12', '2026-05-19', 'Paid'),
+    -> (1005, 5, 102, '2026-04-20', '2026-04-25', 'Paid'),
+    -> (1006, 6, 601, '2026-05-14', '2026-05-17', 'Pending'),
+    -> (1007, 7, 202, '2026-03-01', '2026-03-04', 'Refunded'),
+    -> (1008, 8, 302, '2026-05-15', '2026-05-22', 'Paid'),
+    -> (1009, 9, 501, '2026-05-01', '2026-05-02', 'Paid'),
+    -> (1010, 10, 701, '2026-05-16', '2026-05-20', 'Pending');
+Query OK, 10 rows affected (0.06 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> --Basic(query) :
+    -> ?Question 1
+    -> ^C
+mysql> SELECT COUNT(room_number) AS total_rooms 
+    -> FROM rooms;
++-------------+
+| total_rooms |
++-------------+
+|          10 |
++-------------+
+1 row in set (0.04 sec)
+
+mysql> Question 2
+    -> ?Find the maximum price per night across all available room types.
+    -> ^C
+mysql> SELECT MAX(price_per_night) AS highest_price 
+    -> FROM room_types;
++---------------+
+| highest_price |
++---------------+
+|        500.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> --Question 3
+    -> ^C
+mysql> SELECT AVG(price_per_night) AS average_price 
+    -> FROM room_types;
++---------------+
+| average_price |
++---------------+
+|    207.500000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> Question 4
+    -> ^C
+mysql> SELECT COUNT(booking_id) AS total_paid_bookings 
+    -> FROM bookings 
+    -> WHERE payment_status = 'Paid';
++---------------------+
+| total_paid_bookings |
++---------------------+
+|                   6 |
++---------------------+
+1 row in set (0.04 sec)
+
+mysql> --Intermediate(query) :
+    -> ^C
+mysql> Question 1
+    -> ^C
+mysql> SELECT COUNT(room_number) AS total_rooms 
+    -> FROM rooms;
++-------------+
+| total_rooms |
++-------------+
+|          10 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> --Question 2
+    -> ^C
+mysql> ^C
+mysql> SELECT MAX(price_per_night) AS highest_price 
+    -> FROM room_types;
++---------------+
+| highest_price |
++---------------+
+|        500.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> Question 3
+    -> ^C
+mysql> SELECT AVG(price_per_night) AS average_price 
+    -> FROM room_types;
++---------------+
+| average_price |
++---------------+
+|    207.500000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> --Question 4
+    -> ^C
+mysql> SELECT COUNT(booking_id) AS total_paid_bookings 
+    -> FROM bookings 
+    -> WHERE payment_status = 'Paid';
++---------------------+
+| total_paid_bookings |
++---------------------+
+|                   6 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> --Advanced(query)
+    -> Question 1
+    -> ^C
+mysql> SELECT g.first_name, g.last_name, b.room_number
+    -> FROM bookings b
+    -> JOIN guests g ON b.guest_id = g.guest_id;
++------------+-----------+-------------+
+| first_name | last_name | room_number |
++------------+-----------+-------------+
+| Liam       | Neeson    |         101 |
+| Emma       | Watson    |         201 |
+| Noah       | Centineo  |         301 |
+| Olivia     | Rodrigo   |         401 |
+| William    | Wright    |         102 |
+| Ava        | DuVernay  |         601 |
+| James      | McAvoy    |         202 |
+| Sophia     | Loren     |         302 |
+| Logan      | Paul      |         501 |
+| Isabella   | Swan      |         701 |
++------------+-----------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> Question 2
+    -> ^C
+mysql> SELECT r.room_number, rt.type_name
+    -> FROM rooms r
+    -> JOIN room_types rt ON r.room_type_id = rt.room_type_id
+    -> ORDER BY rt.type_name ASC;
++-------------+------------------+
+| room_number | type_name        |
++-------------+------------------+
+|         601 | Beachfront Cabin |
+|         201 | Deluxe Room      |
+|         202 | Deluxe Room      |
+|         501 | Economy Single   |
+|         301 | Executive Suite  |
+|         302 | Family Suite     |
+|         701 | Luxury Villa     |
+|         401 | Penthouse        |
+|         101 | Standard Room    |
+|         102 | Standard Room    |
++-------------+------------------+
+10 rows in set (0.00 sec)
+
+mysql> --Question 3
+    -> ^C
+mysql> SELECT rt.type_name, COUNT(r.room_number) AS room_count
+    -> FROM rooms r
+    -> JOIN room_types rt ON r.room_type_id = rt.room_type_id
+    -> GROUP BY rt.type_name;
++------------------+------------+
+| type_name        | room_count |
++------------------+------------+
+| Beachfront Cabin |          1 |
+| Deluxe Room      |          2 |
+| Economy Single   |          1 |
+| Family Suite     |          1 |
+| Penthouse        |          1 |
+| Standard Room    |          2 |
+| Executive Suite  |          1 |
+| Luxury Villa     |          1 |
++------------------+------------+
+8 rows in set (0.04 sec)
+
+mysql> --Question 4
+    -> ^C
+mysql> SELECT city, COUNT(guest_id) AS guest_count
+    -> FROM guests
+    -> GROUP BY city
+    -> HAVING COUNT(guest_id) > 1;
+Empty set (0.00 sec)
+
+mysql> Terminal close -- exit!

@@ -1,0 +1,279 @@
+mysql> create database bookstore_db;
+ERROR 1007 (HY000): Can't create database 'bookstore_db'; database exists
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bookstore_db       |
+| information_schema |
+| instagram_clone_db |
+| joins              |
+| learning1          |
+| mysql              |
+| performance_schema |
+| pfs1               |
+| sql_learn          |
+| studentdb          |
+| sys                |
++--------------------+
+11 rows in set (0.11 sec)
+
+mysql> use bookstore_db;
+Database changed
+mysql> show tables;
++------------------------+
+| Tables_in_bookstore_db |
++------------------------+
+| authors                |
+| books                  |
+| customers              |
+| genres                 |
+| order_details          |
+| orders                 |
++------------------------+
+6 rows in set (0.08 sec)
+
+mysql> select * from authors;
++-----------+----------------+------------------------------------------+
+| author_id | author_name    | bio                                      |
++-----------+----------------+------------------------------------------+
+|         1 | Chetan Bhagat  | Indian author known for 5 Point Someone. |
+|         2 | Arundhati Roy  | Winner of the Man Booker Prize.          |
+|         3 | R.K. Narayan   | Creator of Malgudi Days.                 |
+|         4 | Amish Tripathi | Known for the Shiva Trilogy.             |
++-----------+----------------+------------------------------------------+
+4 rows in set (0.05 sec)
+
+mysql> select*from books;
++---------+-------------------------+--------+----------------+-----------+----------+
+| book_id | title                   | price  | stock_quantity | author_id | genre_id |
++---------+-------------------------+--------+----------------+-----------+----------+
+|       1 | Five Point Someone      | 250.00 |             50 |         1 |        1 |
+|       2 | 2 States                | 300.00 |             40 |         1 |        4 |
+|       3 | The God of Small Things | 450.00 |             20 |         2 |        1 |
+|       4 | Malgudi Days            | 200.00 |            100 |         3 |        1 |
+|       5 | The Immortals of Meluha | 399.00 |             60 |         4 |        2 |
++---------+-------------------------+--------+----------------+-----------+----------+
+5 rows in set (0.05 sec)
+
+mysql> select* from genres;
++----------+------------+
+| genre_id | genre_name |
++----------+------------+
+|        1 | Fiction    |
+|        2 | Mythology  |
+|        3 | History    |
+|        4 | Romance    |
++----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select* from order_details;
++-----------+----------+---------+------------------+------------------------+
+| detail_id | order_id | book_id | quantity_ordered | price_at_time_of_order |
++-----------+----------+---------+------------------+------------------------+
+|         1 |        1 |       1 |                1 |                 250.00 |
+|         2 |        1 |       4 |                2 |                 200.00 |
+|         3 |        2 |       5 |                1 |                 399.00 |
+|         4 |        3 |       2 |                1 |                 300.00 |
+|         5 |        4 |       3 |                1 |                 450.00 |
++-----------+----------+---------+------------------+------------------------+
+5 rows in set (0.04 sec)
+
+mysql> select* from orders;
++----------+------------+-------------+
+| order_id | order_date | customer_id |
++----------+------------+-------------+
+|        1 | 2023-05-01 |           1 |
+|        2 | 2023-05-03 |           2 |
+|        3 | 2023-05-05 |           1 |
+|        4 | 2023-06-01 |           3 |
++----------+------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> --?1. Show the first name and last name of guests who do not live in 'Miami' or 'London'.
+    -> basic(questions)
+    -> ^C
+mysql> ^C
+mysql> SELECT first_name, last_name 
+    -> FROM guests 
+    -> WHERE city NOT IN ('Miami', 'London');
+ERROR 1146 (42S02): Table 'bookstore_db.guests' doesn't exist
+mysql> ^C
+mysql> --Basic(query)
+    -> ^C
+mysql> SELECT title, price 
+    -> FROM Books 
+    -> WHERE price > 250.00;
++-------------------------+--------+
+| title                   | price  |
++-------------------------+--------+
+| 2 States                | 300.00 |
+| The God of Small Things | 450.00 |
+| The Immortals of Meluha | 399.00 |
++-------------------------+--------+
+3 rows in set (0.04 sec)
+
+mysql> ^C
+mysql> SELECT * FROM Customers 
+    -> WHERE name LIKE 'A%';
++-------------+--------------+--------------------+--------+------------+
+| customer_id | name         | email              | city   | join_date  |
++-------------+--------------+--------------------+--------+------------+
+|           1 | Aarav Sharma | aarav@gmail.com    | Mumbai | 2023-01-10 |
+|           4 | Ananya Gupta | ananya.g@gmail.com | Delhi  | 2023-04-05 |
++-------------+--------------+--------------------+--------+------------+
+2 rows in set (0.05 sec)
+
+mysql> ^C
+mysql> SELECT order_id, order_date 
+    -> FROM Orders 
+    -> WHERE order_date BETWEEN '2023-05-01' AND '2023-05-15';
++----------+------------+
+| order_id | order_date |
++----------+------------+
+|        1 | 2023-05-01 |
+|        2 | 2023-05-03 |
+|        3 | 2023-05-05 |
++----------+------------+
+3 rows in set (0.04 sec)
+
+mysql> ^C
+mysql> SELECT title, stock_quantity 
+    -> FROM Books 
+    -> WHERE stock_quantity <= 50 AND stock_quantity > 0;
++-------------------------+----------------+
+| title                   | stock_quantity |
++-------------------------+----------------+
+| Five Point Someone      |             50 |
+| 2 States                |             40 |
+| The God of Small Things |             20 |
++-------------------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> --simple(query)
+    -> ^C
+mysql> SELECT title, stock_quantity 
+    -> FROM Books 
+    -> ^C
+mysql> --simple(query)
+    -> ^C
+mysql> SELECT AVG(price) AS average_book_price 
+    -> FROM Books;
++--------------------+
+| average_book_price |
++--------------------+
+|         319.800000 |
++--------------------+
+1 row in set (0.05 sec)
+
+mysql> ^C
+mysql> SELECT MAX(price) AS highest_price, MIN(price) AS lowest_price 
+    -> FROM Books;
++---------------+--------------+
+| highest_price | lowest_price |
++---------------+--------------+
+|        450.00 |       200.00 |
++---------------+--------------+
+1 row in set (0.05 sec)
+
+mysql> --7. Count how many customers have registered from each distinct city.
+    -> ^C
+mysql> SELECT city, COUNT(customer_id) AS total_customers
+    -> FROM Customers
+    -> GROUP BY city;
++-----------+-----------------+
+| city      | total_customers |
++-----------+-----------------+
+| Mumbai    |               1 |
+| Ahmedabad |               1 |
+| Hyderabad |               1 |
+| Delhi     |               1 |
++-----------+-----------------+
+4 rows in set (0.05 sec)
+
+mysql> ^C
+mysql> SELECT SUM(quantity_ordered) AS total_items_sold 
+    -> FROM Order_Details;
++------------------+
+| total_items_sold |
++------------------+
+|                6 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> advanced(query)
+    -> ^C
+mysql> SELECT b.title, a.author_name, g.genre_name
+    -> FROM Books b
+    -> INNER JOIN Authors a ON b.author_id = a.author_id
+    -> INNER JOIN Genres g ON b.genre_id = g.genre_id
+    -> ORDER BY b.title ASC;
++-------------------------+----------------+------------+
+| title                   | author_name    | genre_name |
++-------------------------+----------------+------------+
+| 2 States                | Chetan Bhagat  | Romance    |
+| Five Point Someone      | Chetan Bhagat  | Fiction    |
+| Malgudi Days            | R.K. Narayan   | Fiction    |
+| The God of Small Things | Arundhati Roy  | Fiction    |
+| The Immortals of Meluha | Amish Tripathi | Mythology  |
++-------------------------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> SELECT c.name, COUNT(o.order_id) AS total_orders_placed
+    -> FROM Customers c
+    -> INNER JOIN Orders o ON c.customer_id = o.customer_id
+    -> GROUP BY c.customer_id, c.name
+    -> HAVING COUNT(o.order_id) > 1;
++--------------+---------------------+
+| name         | total_orders_placed |
++--------------+---------------------+
+| Aarav Sharma |                   2 |
++--------------+---------------------+
+1 row in set (0.04 sec)
+
+mysql> ^C
+mysql> SELECT b.title, SUM(od.quantity_ordered * od.price_at_time_of_order) AS total_revenue
+    -> FROM Books b
+    -> INNER JOIN Order_Details od ON b.book_id = od.book_id
+    -> GROUP BY b.book_id, b.title
+    -> ORDER BY total_revenue DESC;
++-------------------------+---------------+
+| title                   | total_revenue |
++-------------------------+---------------+
+| The God of Small Things |        450.00 |
+| Malgudi Days            |        400.00 |
+| The Immortals of Meluha |        399.00 |
+| 2 States                |        300.00 |
+| Five Point Someone      |        250.00 |
++-------------------------+---------------+
+5 rows in set (0.02 sec)
+
+mysql> ^C
+mysql> SELECT g.genre_name, SUM(od.quantity_ordered) AS total_quantity_sold
+    -> FROM Genres g
+    -> INNER JOIN Books b ON g.genre_id = b.genre_id
+    -> INNER JOIN Order_Details od ON b.book_id = od.book_id
+    -> GROUP BY g.genre_id, g.genre_name
+    -> HAVING SUM(od.quantity_ordered) > 2;
++------------+---------------------+
+| genre_name | total_quantity_sold |
++------------+---------------------+
+| Fiction    |                   4 |
++------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT g.genre_name, SUM(od.quantity_ordered) AS total_quantity_sold
+    -> FROM Genres g
+    -> INNER JOIN Books b ON g.genre_id = b.genre_id
+    -> INNER JOIN Order_Details od ON b.book_id = od.book_id
+    -> GROUP BY g.genre_id, g.genre_name
+    -> HAVING SUM(od.quantity_ordered) > 2;
++------------+---------------------+
+| genre_name | total_quantity_sold |
++------------+---------------------+
+| Fiction    |                   4 |
++------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> Terminal close -- exit!
